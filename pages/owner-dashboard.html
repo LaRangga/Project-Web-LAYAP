@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard — GYRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/owner-admin.css">
+</head>
+<body>
+  <header class="mobile-topbar">
+    <img src="../assets/owner/gyro-logo.svg" alt="GYRO" width="99" height="40" class="sidebar-logo">
+    <button type="button" id="mobileMenuBtn" class="hamburger-btn">Menu</button>
+  </header>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar" aria-label="Owner navigation">
+      <div class="sidebar-header">
+        <a href="owner-dashboard.html" aria-label="GYRO Owner Dashboard">
+          <img src="../assets/owner/gyro-logo.svg" alt="GYRO" width="99" height="40" class="sidebar-logo">
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item is-active" data-nav-view="overview" id="navOverview">
+          <span>Overview</span>
+        </button>
+        <a href="owner-restaurant.html" class="nav-item">
+          <span>My Restaurant</span>
+        </a>
+        <button type="button" class="nav-item" data-nav-view="reservations" id="navReservations">
+          <span>Reservations</span>
+          <span id="pendingCountBadge" class="nav-badge" style="display:none;">0</span>
+        </button>
+        <a href="owner-create-restaurant.html" class="nav-item">
+          <span>Add a Restaurant</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btnProfile" class="sidebar-footer-btn">
+          <span>Profile</span>
+        </button>
+        <button type="button" id="btnLogout" class="sidebar-footer-btn sidebar-footer-btn--logout">
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-container">
+        <div class="page-header">
+          <div>
+            <h1 id="ownerGreeting" class="page-title">Good morning, Restaurant Owner</h1>
+            <p id="ownerDate" class="page-subtitle"></p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <select id="dashboardRestaurantSwitcher" class="field-select" style="display:none;width:auto;min-width:190px;height:34px;font-size:13px;" aria-label="Switch restaurant"></select>
+            <div id="modeIndicator" class="mode-indicator">
+              <span class="mode-dot mode-dot--demo"></span> Preview Mode
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Stats (visible on Overview) -->
+        <section id="overviewStatsSection" class="stats-grid" aria-label="Today summary">
+          <article class="stat-card">
+            <p class="stat-label">Today's Reservations</p>
+            <p id="statTodayCount" class="stat-value">0</p>
+            <p id="statTodayCaption" class="stat-caption">No reservations yet</p>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-label">Seats Reserved</p>
+            <p id="statSeatsReserved" class="stat-value">0</p>
+            <p class="stat-caption">across active bookings</p>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-label">Available Seats</p>
+            <p id="statAvailableSeats" class="stat-value">0</p>
+            <p id="statTotalSeatsCaption" class="stat-caption">No restaurant added yet</p>
+          </article>
+        </section>
+
+        <!-- Reservations Table Card -->
+        <section class="card card--spaced" aria-labelledby="reservationsTableTitle">
+          <div class="card-header">
+            <h2 id="reservationsTableTitle" class="card-title">Recent Reservations</h2>
+            <button type="button" id="btnToggleAllReservations" class="btn btn-secondary btn-sm">
+              View all
+            </button>
+          </div>
+
+          <!-- Filter toolbar (shown when viewing all Reservations) -->
+          <div id="reservationsToolbar" class="toolbar" style="display:none;">
+            <div class="filter-tabs" role="tablist" aria-label="Filter reservations by status">
+              <button type="button" class="filter-tab is-active" data-status-filter="all">All</button>
+              <button type="button" class="filter-tab" data-status-filter="pending">Pending</button>
+              <button type="button" class="filter-tab" data-status-filter="confirmed">Accepted</button>
+              <button type="button" class="filter-tab" data-status-filter="rejected">Rejected</button>
+            </div>
+            <input
+              type="search"
+              id="reservationSearchInput"
+              class="search-input"
+              placeholder="Search booking code or customer..."
+              aria-label="Search reservations"
+            >
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Booking Code</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Seats</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="reservationsTableBody">
+                <!-- Rendered by js/owner-dashboard.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Accept / Reject Reservation Modal (maps to PATCH api/update_reservation_status.php) -->
+  <div id="decisionModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="decisionModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="decisionModalTitle" class="modal-title">Process Reservation</h3>
+        <button type="button" class="modal-close" data-close-decision>&times;</button>
+      </div>
+      <form id="decisionForm">
+        <div class="modal-body">
+          <div id="decisionSummary" style="background:#f9fafb;border:0.8px solid #e5e7eb;padding:12px 16px;font-size:13px;color:#364153;"></div>
+          <div class="field">
+            <label for="ownerResponseNotes" class="field-label" id="ownerNotesLabel">
+              Owner Response Notes
+            </label>
+            <textarea
+              id="ownerResponseNotes"
+              class="field-textarea"
+              maxlength="1000"
+              placeholder="Add confirmation details or reason for rejection..."
+            ></textarea>
+            <p class="field-hint">Maximum 1000 characters. Sent to <code>owner_response_notes</code>.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-decision>Cancel</button>
+          <button type="submit" id="btnConfirmDecision" class="btn btn-primary btn-sm">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Reservation Detail Modal -->
+  <div id="detailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="detailModalTitle" class="modal-title">Reservation Details</h3>
+        <button type="button" class="modal-close" data-close-detail>&times;</button>
+      </div>
+      <div id="detailModalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" data-close-detail>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/owner-api.js"></script>
+  <script src="../js/owner-dashboard.js"></script>
+</body>
+</html>
