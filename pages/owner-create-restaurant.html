@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Restaurant — GYRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/owner-admin.css">
+</head>
+<body>
+  <header class="mobile-topbar">
+    <img src="../assets/owner/gyro-logo.svg" alt="GYRO" width="99" height="40" class="sidebar-logo">
+    <button type="button" id="mobileMenuBtn" class="hamburger-btn">Menu</button>
+  </header>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar" aria-label="Owner navigation">
+      <div class="sidebar-header">
+        <a href="owner-dashboard.html" aria-label="GYRO Owner Dashboard">
+          <img src="../assets/owner/gyro-logo.svg" alt="GYRO" width="99" height="40" class="sidebar-logo">
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="owner-dashboard.html" class="nav-item">
+          <span>Overview</span>
+        </a>
+        <a href="owner-restaurant.html" class="nav-item">
+          <span>My Restaurant</span>
+        </a>
+        <a href="owner-dashboard.html#reservations" class="nav-item">
+          <span>Reservations</span>
+        </a>
+        <a href="owner-create-restaurant.html" class="nav-item is-active">
+          <span>Add a Restaurant</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btnProfile" class="sidebar-footer-btn">
+          <span>Profile</span>
+        </button>
+        <button type="button" id="btnLogout" class="sidebar-footer-btn sidebar-footer-btn--logout">
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-container page-container--narrow">
+        <div class="page-header">
+          <div>
+            <h1 id="formPageTitle" class="page-title">Create your restaurant</h1>
+            <p id="formPageSubtitle" class="page-subtitle">
+              Set up your restaurant profile to start accepting reservations.
+            </p>
+          </div>
+          <div id="modeIndicator" class="mode-indicator">
+            <span class="mode-dot mode-dot--demo"></span> Preview Mode
+          </div>
+        </div>
+
+        <form id="createRestaurantForm" class="form-stack" novalidate>
+          <!-- Section 1: Basic Information -->
+          <section class="form-section" aria-labelledby="secBasicInfo">
+            <h2 id="secBasicInfo" class="form-section-title">Basic Information</h2>
+            <div class="form-section-body form-grid-2">
+              <div class="field">
+                <label for="restInputName" class="field-label">Restaurant Name</label>
+                <input
+                  type="text"
+                  id="restInputName"
+                  name="name"
+                  class="field-input"
+                  placeholder="e.g. Kintan Grillhouse"
+                  required
+                >
+              </div>
+
+              <div class="field">
+                <label for="restInputCuisine" class="field-label">Cuisine Type</label>
+                <input
+                  type="text"
+                  id="restInputCuisine"
+                  name="cuisine_type"
+                  class="field-input"
+                  placeholder="e.g. Japanese BBQ"
+                  required
+                >
+              </div>
+
+              <div class="field col-span-2">
+                <label for="restInputDesc" class="field-label">Description</label>
+                <textarea
+                  id="restInputDesc"
+                  name="description"
+                  class="field-textarea"
+                  placeholder="Describe your restaurant..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="field col-span-2">
+                <label for="restInputAddress" class="field-label">Address</label>
+                <input
+                  type="text"
+                  id="restInputAddress"
+                  name="address"
+                  class="field-input"
+                  placeholder="Jl. Darmo 45, Surabaya, East Java"
+                  required
+                >
+              </div>
+
+              <div class="field">
+                <label for="restInputPhone" class="field-label">Phone Number</label>
+                <input
+                  type="tel"
+                  id="restInputPhone"
+                  name="phone"
+                  class="field-input"
+                  placeholder="+62 31 5559 1234"
+                  required
+                >
+              </div>
+
+              <div class="field">
+                <label for="restInputEmail" class="field-label">Email</label>
+                <input
+                  type="email"
+                  id="restInputEmail"
+                  name="email"
+                  class="field-input"
+                  placeholder="hello@restaurant.id"
+                  required
+                >
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Restaurant Capacity -->
+          <section class="form-section" aria-labelledby="secCapacity">
+            <h2 id="secCapacity" class="form-section-title">Restaurant Capacity</h2>
+            <div class="form-section-body form-grid-2">
+              <div class="field">
+                <label for="restInputTotalSeats" class="field-label">Total Seats</label>
+                <input
+                  type="number"
+                  id="restInputTotalSeats"
+                  name="total_seats"
+                  class="field-input"
+                  min="1"
+                  placeholder="40"
+                  required
+                >
+              </div>
+
+              <div class="field">
+                <label for="restInputAvailSeats" class="field-label">Estimated Available Seats</label>
+                <input
+                  type="number"
+                  id="restInputAvailSeats"
+                  name="available_seats"
+                  class="field-input"
+                  min="0"
+                  placeholder="32"
+                  required
+                >
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: Reservation Settings -->
+          <section class="form-section" aria-labelledby="secSettings">
+            <h2 id="secSettings" class="form-section-title">Reservation Settings</h2>
+            <div class="form-section-body form-grid-3">
+              <div class="field">
+                <label for="restInputMaxSeats" class="field-label">Max Seats per Reservation</label>
+                <select id="restInputMaxSeats" name="max_seats_per_reservation" class="field-select">
+                  <option value="2">2 seats</option>
+                  <option value="4">4 seats</option>
+                  <option value="6">6 seats</option>
+                  <option value="8">8 seats</option>
+                  <option value="10">10 seats</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="restInputMaxDuration" class="field-label">Max Reservation Duration</label>
+                <select id="restInputMaxDuration" name="max_duration_minutes" class="field-select">
+                  <option value="60">1 hour</option>
+                  <option value="120" selected>2 hours</option>
+                  <option value="180">3 hours</option>
+                  <option value="240">4 hours</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="restInputGrace" class="field-label">Grace Period</label>
+                <select id="restInputGrace" name="grace_period_minutes" class="field-select">
+                  <option value="10">10 minutes</option>
+                  <option value="15" selected>15 minutes</option>
+                  <option value="30">30 minutes</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: Reservation Rules -->
+          <section class="form-section" aria-labelledby="secRules">
+            <h2 id="secRules" class="form-section-title">Reservation Rules</h2>
+            <div class="form-section-body">
+              <div class="field">
+                <label for="restInputRules" class="field-label">Restaurant Rules</label>
+                <textarea
+                  id="restInputRules"
+                  name="rules"
+                  class="field-textarea field-textarea--rules"
+                  placeholder="Reservations are held for 15 minutes past the scheduled time.&#10;Maximum 6 guests per reservation.&#10;Cancellations must be made at least 2 hours before the reservation.&#10;No-shows will result in a temporary suspension from the platform."
+                ></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 5: Restaurant Photos -->
+          <section class="form-section" aria-labelledby="secPhotos">
+            <h2 id="secPhotos" class="form-section-title">Restaurant Photos</h2>
+            <div class="form-section-body">
+              <div class="upload-grid">
+                <div>
+                  <div id="mainPhotoBox" class="upload-main-box" title="Click to upload main photo">
+                    <img
+                      id="mainPhotoPreview"
+                      src="../assets/owner/photo-placeholder.png"
+                      alt="Main photo placeholder"
+                      class="is-placeholder"
+                    >
+                  </div>
+                  <p class="upload-caption">Main photo</p>
+                </div>
+
+                <div class="upload-side-col">
+                  <div id="addPhotoBox1" class="upload-side-box" title="Click to upload additional photo 1">
+                    <img
+                      id="addPhotoPreview1"
+                      src="../assets/owner/photo-placeholder.png"
+                      alt="Additional photo 1 placeholder"
+                      class="is-placeholder"
+                    >
+                  </div>
+                  <div id="addPhotoBox2" class="upload-side-box" title="Click to upload additional photo 2">
+                    <img
+                      id="addPhotoPreview2"
+                      src="../assets/owner/photo-placeholder.png"
+                      alt="Additional photo 2 placeholder"
+                      class="is-placeholder"
+                    >
+                  </div>
+                  <p class="upload-caption">Additional photos</p>
+                </div>
+              </div>
+
+              <div class="upload-actions">
+                <input
+                  type="file"
+                  id="photoFileInput"
+                  accept="image/*"
+                  multiple
+                  style="display:none;"
+                >
+                <button type="button" id="btnUploadPhotos" class="btn btn-secondary btn-sm">
+                  + Upload Photos
+                </button>
+                <span id="uploadCountLabel" class="field-hint"></span>
+              </div>
+            </div>
+          </section>
+
+          <div class="form-submit-row">
+            <button type="submit" id="btnSubmitRestaurant" class="btn btn-primary btn-lg">
+              Create Restaurant
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/owner-api.js"></script>
+  <script src="../js/owner-create-restaurant.js"></script>
+</body>
+</html>

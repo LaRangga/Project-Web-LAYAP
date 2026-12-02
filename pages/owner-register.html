@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — GYRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/owner-admin.css">
+</head>
+<body>
+  <main class="auth-page auth-page--bg">
+    <section class="auth-card auth-card--elevated" aria-labelledby="registerHeading">
+      <img
+        src="../assets/owner/gyro-logo.svg"
+        alt="GYRO — Get You Restaurant Online"
+        width="99"
+        height="40"
+        class="auth-logo"
+      >
+
+      <h1 id="registerHeading" class="auth-heading">Create your account</h1>
+      <p class="auth-subtitle">Join Reserve to discover and manage restaurant reservations.</p>
+
+      <div id="registerAlert" class="auth-alert" role="alert"></div>
+
+      <form id="ownerRegisterForm" class="auth-form" novalidate>
+        <div class="auth-fields">
+          <div class="field">
+            <label for="regFullName" class="field-label">Full Name</label>
+            <input
+              type="text"
+              id="regFullName"
+              name="full_name"
+              class="field-input"
+              placeholder="Jane Doe"
+              maxlength="150"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="regEmail" class="field-label">Email</label>
+            <input
+              type="email"
+              id="regEmail"
+              name="email"
+              class="field-input"
+              placeholder="jane@example.com"
+              maxlength="254"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="regPassword" class="field-label">Password</label>
+            <input
+              type="password"
+              id="regPassword"
+              name="password"
+              class="field-input"
+              placeholder="••••••••"
+              minlength="8"
+              maxlength="72"
+              autocomplete="new-password"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="regConfirmPassword" class="field-label">Confirm Password</label>
+            <input
+              type="password"
+              id="regConfirmPassword"
+              name="confirm_password"
+              class="field-input"
+              placeholder="••••••••"
+              minlength="8"
+              maxlength="72"
+              autocomplete="new-password"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="auth-submit-wrap">
+          <button type="submit" id="btnRegisterSubmit" class="btn btn-primary btn-lg">
+            Create Account
+          </button>
+        </div>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account? <a href="owner-login.html">Login</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="../js/owner-api.js"></script>
+  <script src="../js/owner-register.js"></script>
+</body>
+</html>
