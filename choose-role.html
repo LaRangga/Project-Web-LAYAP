@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Role - LAYAP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <main class="role-container">
+
+        <img src="logo-gyro.svg" alt="GYRO Logo" class="role-logo">
+
+        <h1>How will you use Reserve?</h1>
+        <p class="role-subtitle">Choose your role to get started.</p>
+
+        <form id="roleForm">
+
+            <div class="role-options">
+
+                <label class="role-option">
+                    <input type="radio" name="role" value="user" required>
+
+                    <img src="images/find-restaurant.png"
+                         alt="Find a Restaurant">
+
+                    <h2>Find a Restaurant</h2>
+
+                    <p>
+                        Discover restaurants and make reservations.
+                    </p>
+                </label>
+
+                <label class="role-option">
+                    <input type="radio" name="role" value="owner" required>
+
+                    <img src="images/manage-restaurant.png"
+                         alt="Manage a Restaurant">
+
+                    <h2>Manage a Restaurant</h2>
+
+                    <p>
+                        Create your restaurant and manage reservations.
+                    </p>
+                </label>
+
+            </div>
+
+            <button type="submit" class="role-continue">
+                Continue
+            </button>
+
+        </form>
+
+    </main>
+
+    
+<script>
+    document.getElementById("roleForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const selectedRole = document.querySelector(
+            'input[name="role"]:checked'
+        );
+
+        if (!selectedRole) {
+            alert("Please choose your role first!");
+            return;
+        }
+
+        const account = JSON.parse(
+            localStorage.getItem("layapUser") || "null"
+        );
+
+        if (!account) {
+            alert("Please create an account first!");
+            window.location.href = "register.html";
+            return;
+        }
+
+        account.role = selectedRole.value;
+
+        localStorage.setItem("layapUser", JSON.stringify(account));
+
+        if (selectedRole.value === "user") {
+            window.location.href = "home.html";
+        } else {
+            window.location.href = "pemilik.html";
+        }
+    });
+</script>
+
+
+</body>
+</html>

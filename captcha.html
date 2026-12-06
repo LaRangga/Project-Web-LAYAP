@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Identity - LAYAP</title>
+    <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="home.html" class="logo">
+            <img src="logo-gyro.svg" alt="GYRO Logo">
+        </a>
+
+        <div class="nav-menu">
+            <a href="home.html">Search</a>
+            <a href="#">My Reservations</a>
+            <a href="#">Profile</a>
+            <a href="login.html" class="logout-button">Logout</a>
+        </div>
+    </nav>
+
+    <main class="captcha-container">
+        <a href="reservasi.html" class="back-link">
+            ← Back to Reservation
+        </a>
+
+        <div class="captcha-card">
+            <h1>Verify Your Identity</h1>
+            <p>Please verify that you are not a robot before confirming your reservation.</p>
+
+            <div class="captcha-summary">
+                <h2>Reservation Summary</h2>
+                <p><strong>Restaurant:</strong> Dapoer Mantab</p>
+                <p><strong>Date:</strong> <span id="captchaDate">-</span></p>
+                <p><strong>Time:</strong> <span id="captchaTime">-</span></p>
+                <p><strong>Seats:</strong> <span id="captchaSeats">-</span></p>
+            </div>
+
+            <label class="robot-check">
+                <input type="checkbox" id="robotCheckbox">
+                <span>I'm not a robot</span>
+            </label>
+
+         <button
+    type="button"
+    id="confirmBooking"
+    class="reservation-button">
+
+    Confirm Reservation
+</button>
+        </div>
+    </main>
+
+    <script src="js/captcha.js"></script>
+</body>
+</html>
