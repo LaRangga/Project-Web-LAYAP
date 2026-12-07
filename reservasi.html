@@ -27,26 +27,29 @@
         </a>
 
         <h1>Make a Reservation</h1>
-        <p class="booking-subtitle">Dapoer Mantab - Surabaya</p>
-
+       <p class="booking-subtitle" id="bookingSubtitle"></p>
         
 <div class="booking-layout">
 
     <!-- INFORMASI RESTORAN -->
-    <aside class="restaurant-booking-card">
-        <img src="images/Dapoer-Mantab.png" alt="Dapoer Mantap">
+   
+<aside class="restaurant-booking-card">
+    <img id="bookingImage" src="" alt="Foto Restoran">
 
-        <div class="restaurant-booking-info">
-            <h3>Dapoer Mantab</h3>
-            <p class="restaurant-booking-location">Surabaya</p>
+    <div class="restaurant-booking-info">
+        <h3 id="bookingRestaurantName">Nama Restoran</h3>
 
-            <div class="restaurant-booking-rating">★★★★★</div>
+        <p class="restaurant-booking-location"
+           id="bookingLocation"></p>
 
-            <p class="restaurant-booking-description">
-                Make your reservation at Dapoer Mantab.
-            </p>
-        </div>
-    </aside>
+        <div class="restaurant-booking-rating"
+             id="bookingRating"></div>
+
+        <p class="restaurant-booking-description"
+           id="bookingDescription"></p>
+    </div>
+</aside>
+
 
     <!-- FORM RESERVASI DAN RINGKASAN -->
     <section class="booking-form-box">
@@ -86,7 +89,10 @@
 
             <div class="summary-box">
                 <h2>Reservation Summary</h2>
-                <p><strong>Restaurant:</strong> Dapoer Mantab</p>
+               <p>
+    <strong>Restaurant:</strong>
+    <span id="summaryRestaurant">-</span>
+</p>
                 <p><strong>Date:</strong> <span id="summaryDate">Not selected</span></p>
                 <p><strong>Time:</strong> <span id="summaryTime">Not selected</span></p>
                 <p><strong>Seats:</strong> <span id="summarySeats">2</span></p>
@@ -101,9 +107,9 @@
     </section>
 
 </div>
-</div>
 
-    <script src="js/reservasi.js"></script>
+</main>
+
+<script src="js/reservasi.js"></script>
 </body>
 </html>
-

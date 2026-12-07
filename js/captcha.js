@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const booking = JSON.parse(
@@ -9,6 +8,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const checkbox = document.getElementById("robotCheckbox");
 
     if (booking) {
+
+        // Menampilkan nama restoran
+        document.getElementById("captchaRestaurant").textContent =
+            booking.restaurant || "-";
+
+        // Menampilkan detail reservasi
         document.getElementById("captchaDate").textContent =
             booking.date || "-";
 

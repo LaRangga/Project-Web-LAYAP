@@ -30,93 +30,96 @@
             ← Back to Restaurants
         </a>
 
-        <h1>Dapoer Mantab</h1>
-        <p class="detail-location">Surabaya, Indonesia</p>
+       
+<h1 id="detailName">Nama Restoran</h1>
+<p class="detail-location" id="detailLocation">Surabaya, Indonesia</p>
 
-        <!-- FOTO RESTORAN -->
-        <img
-            src="images/dapoer-mantab.png"
-            alt="Dapoer Mantab"
-            class="detail-image"
-        >
+<!-- FOTO RESTORAN -->
+<img
+    src=""
+    alt="Foto Restoran"
+    class="detail-image"
+    id="detailImage"
+>
 
-        <!-- INFORMASI RESTORAN -->
-        <section class="detail-content">
+<!-- INFORMASI RESTORAN -->
+<section class="detail-content">
 
-            <div class="detail-about">
+    <div class="detail-about">
 
-                <h2>About This Restaurant</h2>
+        <h2>About This Restaurant</h2>
 
-                <div class="restaurant-info-grid">
+        <div class="restaurant-info-grid">
 
-                    <div>
-                        <strong>Cuisine</strong>
-                        <p>Aristan Chinese</p>
-                    </div>
-
-                    <div>
-                        <strong>Location</strong>
-                        <p>Jl.Darmo 45 Surabaya</p>
-                    </div>
-
-                    <div>
-                        <strong>Phone</strong>
-                        <p>+62 3155591234</p>
-                    </div>
-
-                    <div>
-                        <strong>Email</strong>
-                        <p>hello@Dapoer.id</p>
-                    </div>
-
-                </div>
-
-                <p class="restaurant-description">
-                    Selamat datang di Dapoer Mantab.
-                    Nikmati berbagai pilihan hidangan
-                    dengan suasana restoran yang nyaman.
-                </p>
-
+            <div>
+                <strong>Cuisine</strong>
+                <p id="detailCuisine">-</p>
             </div>
 
-            <!-- RESERVATION INFORMATION -->
-            <div class="reservation-information">
-
-                <h2>Reservation Information</h2>
-
-                <div class="seat-information">
-                    <div>
-                        <p>Available Seats</p>
-                        <strong>18</strong>
-                    </div>
-
-                    <div>
-                        <p>Total Capacity</p>
-                        <strong>40 seats</strong>
-                    </div>
-                </div>
-
-                <h3>Reservation Rules</h3>
-
-                <ul>
-                    <li>Datang sesuai waktu reservasi.</li>
-                    <li>Pastikan jumlah kursi sesuai pesanan.</li>
-                    <li>Hubungi restoran jika ingin membatalkan reservasi.</li>
-                </ul>
-
-                <p class="open-status">
-                    ● Open for Reservation
-                </p>
-
-                <a href="reservasi.html" class="reservation-button">
-                    Make a Reservation
-                </a>
-
+            <div>
+                <strong>Location</strong>
+                <p id="detailAddress">-</p>
             </div>
 
-        </section>
+            <div>
+                <strong>Rating</strong>
+                <p id="detailRating">-</p>
+            </div>
 
-    </main>
+            <div>
+                <strong>Status</strong>
+                <p id="detailStatus">-</p>
+            </div>
+
+        </div>
+
+        <p class="restaurant-description" id="detailDescription">
+            Informasi restoran.
+        </p>
+
+    </div>
+
+    <!-- RESERVATION INFORMATION -->
+    <div class="reservation-information">
+
+        <h2>Reservation Information</h2>
+
+        <div class="seat-information">
+            <div>
+                <p>Available Seats</p>
+                <strong id="detailSeats">-</strong>
+            </div>
+
+            <div>
+                <p>Total Capacity</p>
+                <strong id="detailCapacity">-</strong>
+            </div>
+        </div>
+
+        <h3>Reservation Rules</h3>
+
+        <ul>
+            <li>Datang sesuai waktu reservasi.</li>
+            <li>Pastikan jumlah kursi sesuai pesanan.</li>
+            <li>Hubungi restoran jika ingin membatalkan reservasi.</li>
+        </ul>
+
+        <p class="open-status" id="detailOpenStatus">
+            ● Open for Reservation
+        </p>
+
+        <a href="reservasi.html" class="reservation-button">
+            Make a Reservation
+        </a>
+
+    </div>
+
+</section>
+
+
+        </main>
+
+    <script src="js/detail-restoran.js"></script>
 
 </body>
 </html>
