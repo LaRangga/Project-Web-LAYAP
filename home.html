@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAYAP - Find Your Restaurant</title>
+    <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+       <a href="home.html" class="logo">
+    <img src="logo-gyro.svg" alt="GYRO Logo">
+</a>
+
+        <nav class="nav-menu">
+            <a href="home.html">Search</a>
+            <a href="#" id="myReservations">My Reservations</a>
+            <a href="#" id="profileLink">Profile</a>
+            <a href="login.html" class="logout-button">↪</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main>
+        <section class="hero">
+            <h1>Find a place for your next meal.</h1>
+            <p>Browse hundreds of restaurants and book a table instantly.</p>
+
+            <form class="search-form" id="searchForm">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by location, restaurant, or cuisine"
+                >
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <!-- RESTAURANT SECTION -->
+        <section class="restaurant-section">
+            <div class="section-heading">
+                <h2>Restaurants near you</h2>
+                <span id="resultCount">Showing 6 results</span>
+            </div>
+
+            <div class="restaurant-grid" id="restaurantGrid">
+
+                <!-- RESTAURANT 1 -->
+                <article class="restaurant-card">
+                    <img src="images/Dapoer-Mantab.png"
+                         alt="Interior Dapoer Mantab">
+                    <div class="card-content">
+                        <div class="restaurant-title">
+                            <h3>Dapoer Mantab</h3>
+                            <span class="status open">Open</span>
+                        </div>
+                        <p class="location">Artisan Cheese · Surabaya</p>
+                        <p class="rating">★ 4.8 <span>18 seats available</span></p>
+                        <p class="description">
+                            Pan-Asian experience with a cozy atmosphere
+                            and carefully crafted dishes.
+                        </p>
+                        <a href="detail-restoran.html" class="view-button">
+                            View Restaurant
+                        </a>
+                    </div>
+                </article>
+
+                <!-- RESTAURANT 2 -->
+                <article class="restaurant-card">
+                    <img src="images/Koga Space.png"
+                         alt="Interior Koga Space">
+                    <div class="card-content">
+                        <div class="restaurant-title">
+                            <h3>Koga Space</h3>
+                            <span class="status open">Open</span>
+                        </div>
+                        <p class="location">Cafe · Surabaya</p>
+                        <p class="rating">★ 4.6 <span>10 seats available</span></p>
+                        <p class="description">
+                            Modern Indonesian dishes with a contemporary
+                            vibe, set in a cozy surrounding.
+                        </p>
+                        <a href="detail-restoran.html" class="view-button">
+                            View Restaurant
+                        </a>
+                    </div>
+                </article>
+
+                <!-- RESTAURANT 3 -->
+                <article class="restaurant-card">
+                    <img src="images/Se'Iseindonesia.png"
+                         alt="Interior Se'Iseindonesia">
+                    <div class="card-content">
+                        <div class="restaurant-title">
+                            <h3>Se'Indonesia</h3>
+                            <span class="status booked">Fully Booked</span>
+                        </div>
+                        <p class="location">NTT Cuisine · Surabaya</p>
+                        <p class="rating">★ 4.0 <span>0 seats available</span></p>
+                        <p class="description">
+                            Authentic NTT cuisine with traditional
+                            tastes and an inviting dining room.
+                        </p>
+                        <a href="detail-restoran.html" class="view-button">
+                            View Restaurant
+                        </a>
+                    </div>
+                </article>
+
+                <!-- RESTAURANT 4 -->
+                <article class="restaurant-card">
+                    <img src="images/Ikan Bakar Keputih.png"
+                         alt="Interior Ikan Bakar Keputih">
+                    <div class="card-content">
+                        <div class="restaurant-title">
+                            <h3>Ikan Bakar Keputih</h3>
+                            <span class="status open">Open</span>
+                        </div>
+                        <p class="location">Seafood · Surabaya</p>
+                        <p class="rating">★ 4.2 <span>12 seats available</span></p>
+                        <p class="description">
+                            Traditional Vietnamese and seafood
+                            dishes with fresh ingredients.
+                        </p>
+                        <a href="detail-restoran.html" class="view-button">
+                            View Restaurant
+                        </a>
+                    </div>
+                </article>
+
+                <!-- RESTAURANT 5 -->
+                <article class="restaurant-card">
+                    <img src="images/Warung Taburai.jpg.jpeg"
+                         alt="Interior Warung Taburai">
+                    <div class="card-content">
+                        <div class="restaurant-title">
+                            <h3>Warung Taburai</h3>
+                            <span class="status open">Open</span>
+                        </div>
+                        <p class="location">Padang Food · Surabaya</p>
+                        <p class="rating">★ 4.5 <span>14 seats available</span></p>
+                        <p class="description">
+                            A modern dining experience with
+                            authentic Indonesian cuisine.
+                        </p>
+                        <a href="detail-restoran.html" class="view-button">
+                            View Restaurant
+                        </a>
+                    </div>
+                </article>
+
+                <!-- RESTAURANT 6 -->
+                <article class="restaurant-card">
+                    <img src="images/Pondasi.jpg.jpeg"
+                         alt="Interior Pondasi">
+                    <div class="card-content">
+                        <div class="restaurant-title">
+                            <h3>Pondok</h3>
+                            <span class="status booked">Fully Booked</span>
+                        </div>
+                        <p class="location">Traditional Food · Surabaya</p>
+                        <p class="rating">★ 4.4 <span>0 seats available</span></p>
+                        <p class="description">
+                            Special Indonesian dishes in a warm
+                            and comfortable dining room.
+                        </p>
+                        <a href="detail-restoran.html" class="view-button">
+                            View Restaurant
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <p id="noResults" class="no-results" hidden>
+                No restaurants found. Try another search.
+            </p>
+        </section>
+    </main>
+
+    <script src="js/home.js"></script>
+
+</body>
+</html>

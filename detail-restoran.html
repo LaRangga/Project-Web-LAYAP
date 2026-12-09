@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Restoran - LAYAP</title>
+    <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="home.html" class="logo">
+            <img src="logo-gyro.svg" alt="GYRO Logo">
+        </a>
+
+        <div class="nav-menu">
+            <a href="home.html">Search</a>
+            <a href="#">My Reservations</a>
+            <a href="#">Profile</a>
+            <a href="login.html" class="logout-button">Logout</a>
+        </div>
+    </nav>
+
+    <!-- DETAIL RESTORAN -->
+    <main class="detail-container">
+
+        <a href="home.html" class="back-link">
+            ← Back to Restaurants
+        </a>
+
+       
+<h1 id="detailName">Nama Restoran</h1>
+<p class="detail-location" id="detailLocation">Surabaya, Indonesia</p>
+
+<!-- FOTO RESTORAN -->
+<img
+    src=""
+    alt="Foto Restoran"
+    class="detail-image"
+    id="detailImage"
+>
+
+<!-- INFORMASI RESTORAN -->
+<section class="detail-content">
+
+    <div class="detail-about">
+
+        <h2>About This Restaurant</h2>
+
+        <div class="restaurant-info-grid">
+
+            <div>
+                <strong>Cuisine</strong>
+                <p id="detailCuisine">-</p>
+            </div>
+
+            <div>
+                <strong>Location</strong>
+                <p id="detailAddress">-</p>
+            </div>
+
+            <div>
+                <strong>Rating</strong>
+                <p id="detailRating">-</p>
+            </div>
+
+            <div>
+                <strong>Status</strong>
+                <p id="detailStatus">-</p>
+            </div>
+
+        </div>
+
+        <p class="restaurant-description" id="detailDescription">
+            Informasi restoran.
+        </p>
+
+    </div>
+
+    <!-- RESERVATION INFORMATION -->
+    <div class="reservation-information">
+
+        <h2>Reservation Information</h2>
+
+        <div class="seat-information">
+            <div>
+                <p>Available Seats</p>
+                <strong id="detailSeats">-</strong>
+            </div>
+
+            <div>
+                <p>Total Capacity</p>
+                <strong id="detailCapacity">-</strong>
+            </div>
+        </div>
+
+        <h3>Reservation Rules</h3>
+
+        <ul>
+            <li>Datang sesuai waktu reservasi.</li>
+            <li>Pastikan jumlah kursi sesuai pesanan.</li>
+            <li>Hubungi restoran jika ingin membatalkan reservasi.</li>
+        </ul>
+
+        <p class="open-status" id="detailOpenStatus">
+            ● Open for Reservation
+        </p>
+
+        <a href="reservasi.html" class="reservation-button">
+            Make a Reservation
+        </a>
+
+    </div>
+
+</section>
+
+
+        </main>
+
+    <script src="js/detail-restoran.js"></script>
+
+</body>
+</html>
+

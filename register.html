@@ -1,29 +1,80 @@
+
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registrasi</title>
+    <title>Create Account - LAYAP</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <div class="register-container">
 
-    <h1>Daftar Akun</h1>
+<body class="auth-page">
 
-    <p>Silakan pilih jenis akun Anda</p>
+    <main class="register-container">
 
-    <a href="pencarian.html">
-        <button type="button">Pencari Restoran</button>
-    </a>
+        <img src="logo-gyro.svg" alt="GYRO Logo" class="auth-logo">
 
-    <a href="pemilik.html">
-        <button type="button">Pemilik Restoran</button>
-    </a>
+        <h2>Create your account</h2>
 
-</div>
+        <p class="register-description">
+            Join Reserve to discover and manage restaurant reservations.
+        </p>
 
-   
+        <form id="registerForm">
+
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName"
+                   placeholder="Jane Doe" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email"
+                   placeholder="jane@example.com" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                   placeholder="********" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword"
+                   placeholder="********" required>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p class="login-text">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+    </main>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById("fullName").value;
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                alert("Password tidak cocok!");
+                return;
+            }
+
+            const account = {
+                fullName: fullName,
+                email: email.toLowerCase(),
+                password: password,
+                role: null
+            };
+
+            localStorage.setItem("layapUser", JSON.stringify(account));
+
+            window.location.href = "choose-role.html";
+        });
+    </script>
 
 </body>
 </html>

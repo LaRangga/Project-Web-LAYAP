@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review - LAYAP</title>
+    <link rel="stylesheet" href="css/user.css">
+    <link rel="stylesheet" href="css/review.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="home.html" class="logo">
+            <img src="logo-gyro.svg" alt="GYRO Logo">
+        </a>
+
+        <div class="nav-menu">
+            <a href="home.html">Search</a>
+            <a href="#">My Reservations</a>
+            <a href="#">Profile</a>
+            <a href="login.html" class="logout-button">Logout</a>
+        </div>
+    </nav>
+
+    <main class="review-container">
+
+        <h1>How was your experience?</h1>
+       <p class="review-subtitle" id="reviewSubtitle">
+    Share your feedback about the restaurant.
+</p>
+
+        <div class="review-card">
+
+            <div class="restaurant-info">
+    <div class="restaurant-icon">🍽️</div>
+
+    <div>
+        <h3 id="reviewRestaurantName">Nama Restoran</h3>
+        <p id="reviewRestaurantLocation">Lokasi Restoran</p>
+    </div>
+</div>
+
+            <hr>
+
+            <form id="reviewForm">
+
+                <label>Your Rating</label>
+
+                <div class="rating-stars">
+                    <input type="radio" name="rating" id="star5" value="5">
+                    <label for="star5">★</label>
+
+                    <input type="radio" name="rating" id="star4" value="4">
+                    <label for="star4">★</label>
+
+                    <input type="radio" name="rating" id="star3" value="3">
+                    <label for="star3">★</label>
+
+                    <input type="radio" name="rating" id="star2" value="2">
+                    <label for="star2">★</label>
+
+                    <input type="radio" name="rating" id="star1" value="1">
+                    <label for="star1">★</label>
+                </div>
+
+                <label for="reviewText">Your Review</label>
+
+                <textarea
+                    id="reviewText"
+                    rows="5"
+                    placeholder="Tell others about your dining experience — the food, service, ambiance..."
+                    required>
+                </textarea>
+
+                <button type="submit" class="submit-review-button">
+                    Submit Review
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script src="js/review.js"></script>
+
+</body>
+</html>
