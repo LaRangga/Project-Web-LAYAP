@@ -33,6 +33,10 @@ $full_name = trim($input['full_name'] ?? '');
 $email = strtolower(trim($input['email'] ?? ''));
 $password = $input['password'] ?? '';
 $phone = trim($input['phone'] ?? '');
+$role = $input['role'] ?? 'finder';
+if (!is_string($role) || !in_array($role, ['finder', 'owner'], true)) {
+    response(false, 'Role tidak valid', null, 400);
+}
 
 // Validasi nama
 if ($full_name === '') {
@@ -79,7 +83,7 @@ $payload = [
     'email' => $email,
     'password_hash' => $password_hash,
     'phone' => $phone !== '' ? $phone : null,
-    'role' => 'finder'
+    'role' => $role
 ];
 
 // Kirim data ke Supabase

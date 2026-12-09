@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — GYRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/owner-admin.css">
+</head>
+<body>
+  <header class="mobile-topbar">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <img src="../assets/owner/gyro-logo.svg" alt="GYRO" width="99" height="40" class="sidebar-logo">
+      <span class="role-pill">ADMIN</span>
+    </div>
+    <button type="button" id="mobileMenuBtn" class="hamburger-btn">Menu</button>
+  </header>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar" aria-label="Admin navigation">
+      <div class="sidebar-header">
+        <a href="admin-dashboard.html" aria-label="GYRO Admin Panel">
+          <img src="../assets/owner/gyro-logo.svg" alt="GYRO" width="99" height="40" class="sidebar-logo">
+        </a>
+        <span class="role-pill">ADMIN</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item is-active" data-admin-tab="overview">
+          <span>Overview</span>
+        </button>
+        <button type="button" class="nav-item" data-admin-tab="restaurants">
+          <span>All Restaurants</span>
+          <span id="navRestCount" class="nav-badge" style="background:#462100;">0</span>
+        </button>
+        <button type="button" class="nav-item" data-admin-tab="reservations">
+          <span>All Reservations</span>
+          <span id="navPendingResvCount" class="nav-badge" style="display:none;">0</span>
+        </button>
+        <button type="button" class="nav-item" data-admin-tab="users">
+          <span>Users &amp; Owners</span>
+        </button>
+        <button type="button" class="nav-item" data-admin-tab="reviews">
+          <span>Reviews Moderation</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btnProfile" class="sidebar-footer-btn">
+          <span>Profile</span>
+        </button>
+        <button type="button" id="btnLogout" class="sidebar-footer-btn sidebar-footer-btn--logout">
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-container">
+        <div class="page-header">
+          <div>
+            <h1 id="adminPageTitle" class="page-title">Admin Control Center</h1>
+            <p id="adminPageSubtitle" class="page-subtitle">
+              Platform-wide oversight for GYRO restaurants, reservations, users, and reviews.
+            </p>
+          </div>
+          <div id="modeIndicator" class="mode-indicator">
+            <span class="mode-dot mode-dot--demo"></span> Preview Mode
+          </div>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div id="tab-overview" class="admin-section is-active">
+          <section class="stats-grid stats-grid--4" aria-label="Platform metrics">
+            <article class="stat-card">
+              <p class="stat-label">Total Restaurants</p>
+              <p id="kpiTotalRestaurants" class="stat-value">0</p>
+              <p id="kpiActiveRestaurants" class="stat-caption">0 active listings</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Registered Users</p>
+              <p id="kpiTotalUsers" class="stat-value">0</p>
+              <p id="kpiUserBreakdown" class="stat-caption">0 owners · 0 finders</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Total Reservations</p>
+              <p id="kpiTotalReservations" class="stat-value">0</p>
+              <p id="kpiConfirmedReservations" class="stat-caption">0 accepted</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Pending Queue</p>
+              <p id="kpiPendingReservations" class="stat-value">0</p>
+              <p class="stat-caption">awaiting owner confirmation</p>
+            </article>
+          </section>
+
+          <div class="split-grid">
+            <section class="card">
+              <div class="card-header">
+                <h2 class="card-title">Restaurants Status Summary</h2>
+                <button type="button" class="btn btn-secondary btn-sm" data-jump-tab="restaurants">
+                  Manage
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Restaurant</th>
+                      <th>Owner</th>
+                      <th>Seats</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewRestaurantsBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <h2 class="card-title">Recent Platform Reservations</h2>
+                <button type="button" class="btn btn-secondary btn-sm" data-jump-tab="reservations">
+                  View all
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Code</th>
+                      <th>Restaurant</th>
+                      <th>Customer</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewReservationsBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- TAB 2: ALL RESTAURANTS -->
+        <div id="tab-restaurants" class="admin-section">
+          <section class="card card--spaced" style="margin-top:28px;">
+            <div class="card-header">
+              <h2 class="card-title">All Registered Restaurants</h2>
+              <a href="owner-create-restaurant.html" class="btn btn-primary btn-sm">+ Add Restaurant</a>
+            </div>
+            <div class="toolbar">
+              <div class="filter-tabs" role="tablist">
+                <button type="button" class="filter-tab is-active" data-rest-filter="all">All</button>
+                <button type="button" class="filter-tab" data-rest-filter="active">Active</button>
+                <button type="button" class="filter-tab" data-rest-filter="full">Full</button>
+                <button type="button" class="filter-tab" data-rest-filter="inactive">Inactive</button>
+              </div>
+              <input type="search" id="adminRestSearch" class="search-input" placeholder="Search restaurant, owner, cuisine...">
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Restaurant</th>
+                    <th>Owner</th>
+                    <th>Capacity</th>
+                    <th>Status</th>
+                    <th>Change Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminRestaurantsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 3: ALL RESERVATIONS -->
+        <div id="tab-reservations" class="admin-section">
+          <section class="card card--spaced" style="margin-top:28px;">
+            <div class="card-header">
+              <h2 class="card-title">All Platform Reservations</h2>
+            </div>
+            <div class="toolbar">
+              <div class="filter-tabs" role="tablist">
+                <button type="button" class="filter-tab is-active" data-resv-filter="all">All</button>
+                <button type="button" class="filter-tab" data-resv-filter="pending">Pending</button>
+                <button type="button" class="filter-tab" data-resv-filter="confirmed">Accepted</button>
+                <button type="button" class="filter-tab" data-resv-filter="rejected">Rejected</button>
+              </div>
+              <input type="search" id="adminResvSearch" class="search-input" placeholder="Search booking code, customer, restaurant...">
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Booking Code</th>
+                    <th>Restaurant</th>
+                    <th>Customer</th>
+                    <th>Date &amp; Time</th>
+                    <th>Seats</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminReservationsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 4: USERS & OWNERS -->
+        <div id="tab-users" class="admin-section">
+          <section class="card card--spaced" style="margin-top:28px;">
+            <div class="card-header">
+              <h2 class="card-title">Users &amp; Restaurant Owners</h2>
+            </div>
+            <div class="toolbar">
+              <div class="filter-tabs" role="tablist">
+                <button type="button" class="filter-tab is-active" data-user-filter="all">All Roles</button>
+                <button type="button" class="filter-tab" data-user-filter="owner">Owners</button>
+                <button type="button" class="filter-tab" data-user-filter="finder">Finders</button>
+              </div>
+              <input type="search" id="adminUserSearch" class="search-input" placeholder="Search name or email...">
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Account Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 5: REVIEWS MODERATION -->
+        <div id="tab-reviews" class="admin-section">
+          <section class="card card--spaced" style="margin-top:28px;">
+            <div class="card-header">
+              <h2 class="card-title">Customer Reviews Moderation</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Restaurant</th>
+                    <th>Customer</th>
+                    <th>Rating</th>
+                    <th>Comment</th>
+                    <th>Visibility</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminReviewsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Generic Inspect Detail Modal -->
+  <div id="adminInspectModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="adminInspectTitle">
+    <div class="modal-dialog modal-dialog--wide">
+      <div class="modal-header">
+        <h3 id="adminInspectTitle" class="modal-title">Details</h3>
+        <button type="button" class="modal-close" data-close-inspect>&times;</button>
+      </div>
+      <div id="adminInspectBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" data-close-inspect>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Delete Restaurant Confirmation Modal -->
+  <div id="adminDeleteRestModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="adminDeleteRestTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="adminDeleteRestTitle" class="modal-title">Delete Restaurant</h3>
+        <button type="button" class="modal-close" data-close-admin-delete>&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="adminDeleteRestText" style="margin:0;color:#4a5565;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-admin-delete>Cancel</button>
+        <button type="button" id="btnConfirmAdminDelete" class="btn btn-primary btn-sm">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/owner-api.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

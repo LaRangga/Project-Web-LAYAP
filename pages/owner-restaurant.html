@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Restaurant — GYRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/owner-admin.css">
+</head>
+<body>
+  <header class="mobile-topbar">
+    <img src="../assets/owner/gyro-logo.svg" alt="GYRO" width="99" height="40" class="sidebar-logo">
+    <button type="button" id="mobileMenuBtn" class="hamburger-btn">Menu</button>
+  </header>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar" aria-label="Owner navigation">
+      <div class="sidebar-header">
+        <a href="owner-dashboard.html" aria-label="GYRO Owner Dashboard">
+          <img src="../assets/owner/gyro-logo.svg" alt="GYRO" width="99" height="40" class="sidebar-logo">
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="owner-dashboard.html" class="nav-item">
+          <span>Overview</span>
+        </a>
+        <a href="owner-restaurant.html" class="nav-item is-active">
+          <span>My Restaurant</span>
+        </a>
+        <a href="owner-dashboard.html#reservations" class="nav-item">
+          <span>Reservations</span>
+        </a>
+        <a href="owner-create-restaurant.html" class="nav-item">
+          <span>Add a Restaurant</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btnProfile" class="sidebar-footer-btn">
+          <span>Profile</span>
+        </button>
+        <button type="button" id="btnLogout" class="sidebar-footer-btn sidebar-footer-btn--logout">
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-container">
+        <div class="page-header">
+          <h1 class="page-title">My Restaurant</h1>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <select id="restaurantSwitcher" class="field-select" style="display:none;width:auto;min-width:190px;height:34px;font-size:13px;" aria-label="Switch restaurant"></select>
+            <div id="modeIndicator" class="mode-indicator">
+              <span class="mode-dot mode-dot--demo"></span> Preview Mode
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty State when owner has no restaurant yet -->
+        <section id="restaurantEmptyState" class="card card--spaced" style="display:none;margin-top:32px;padding:48px 24px;text-align:center;">
+          <h2 class="card-title" style="font-size:18px;">No Restaurant Yet</h2>
+          <p class="page-subtitle" style="max-width:440px;margin:8px auto 24px;">
+            You have not added a restaurant profile yet. Create your first restaurant to manage status, menus, and reservations.
+          </p>
+          <a href="owner-create-restaurant.html" class="btn btn-primary btn-md">
+            + Create Restaurant
+          </a>
+        </section>
+
+        <div id="restaurantContentGrid" class="restaurant-grid" style="display:none;">
+          <!-- Left Column (Span 2) -->
+          <div class="restaurant-col">
+            <div class="restaurant-hero">
+              <img
+                id="restHeroImg"
+                src="../assets/owner/photo-placeholder.png"
+                alt="Restaurant main interior"
+              >
+            </div>
+
+            <section class="restaurant-info-card" aria-labelledby="restName">
+              <div class="restaurant-info-top">
+                <div>
+                  <h2 id="restName" class="restaurant-name">-</h2>
+                  <p id="restCuisine" class="restaurant-cuisine">-</p>
+                </div>
+                <div class="action-group">
+                  <a href="owner-create-restaurant.html?mode=edit" id="btnEditRestaurant" class="btn btn-secondary btn-sm">
+                    Edit Restaurant
+                  </a>
+                  <button type="button" id="btnManageMenu" class="btn btn-primary btn-sm">
+                    Manage Menu
+                  </button>
+                  <button type="button" id="btnDeleteRestaurant" class="btn btn-ghost-red btn-sm">
+                    Delete
+                  </button>
+                </div>
+              </div>
+
+              <div class="restaurant-details-grid">
+                <div>
+                  <p class="detail-item-label">Description</p>
+                  <p id="restDescription" class="detail-item-value">-</p>
+                </div>
+                <div>
+                  <p class="detail-item-label">Address</p>
+                  <p id="restAddress" class="detail-item-value detail-item-value--strong">-</p>
+                </div>
+                <div>
+                  <p class="detail-item-label">Contact</p>
+                  <p id="restPhone" class="detail-item-value detail-item-value--strong">-</p>
+                  <p id="restEmail" class="detail-item-sub">-</p>
+                </div>
+                <div>
+                  <p class="detail-item-label">Capacity</p>
+                  <p id="restTotalSeats" class="detail-item-value detail-item-value--strong">0 seats total</p>
+                  <p id="restAvailableSeats" class="detail-item-sub">0 currently available</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="photos-card" aria-labelledby="photosTitle">
+              <h3 id="photosTitle" class="photos-card-title">Restaurant Photos</h3>
+              <div id="restPhotoStrip" class="photos-strip"></div>
+            </section>
+          </div>
+
+          <!-- Right Column (Span 1) -->
+          <div class="restaurant-col">
+            <section class="status-card" aria-labelledby="statusCardTitle">
+              <h3 id="statusCardTitle" class="status-card-title">Restaurant Status</h3>
+
+              <div class="status-options" role="radiogroup" aria-label="Select restaurant status">
+                <button type="button" class="status-option is-selected" data-status-option="active">
+                  <div class="status-option-head">
+                    <span class="status-dot status-dot--active"></span>
+                    <span class="status-option-name">ACTIVE</span>
+                  </div>
+                  <p class="status-option-desc">
+                    Customers can discover and reserve this restaurant.
+                  </p>
+                </button>
+
+                <button type="button" class="status-option" data-status-option="full">
+                  <div class="status-option-head">
+                    <span class="status-dot status-dot--full"></span>
+                    <span class="status-option-name">FULL</span>
+                  </div>
+                  <p class="status-option-desc">
+                    Restaurant is temporarily unavailable for new reservations.
+                  </p>
+                </button>
+
+                <button type="button" class="status-option" data-status-option="inactive">
+                  <div class="status-option-head">
+                    <span class="status-dot status-dot--inactive"></span>
+                    <span class="status-option-name">INACTIVE</span>
+                  </div>
+                  <p class="status-option-desc">
+                    Restaurant is hidden from the homepage.
+                  </p>
+                </button>
+              </div>
+
+              <div id="currentStatusBanner" class="current-status-banner">
+                <span id="currentStatusDot" class="status-dot status-dot--lg status-dot--active"></span>
+                <span id="currentStatusText">Currently: ACTIVE</span>
+              </div>
+
+              <button type="button" id="btnUpdateStatus" class="btn btn-primary btn-md btn-block">
+                Update Status
+              </button>
+            </section>
+
+            <section class="quick-stats-card" aria-labelledby="quickStatsTitle">
+              <h3 id="quickStatsTitle" class="quick-stats-title">Quick Stats</h3>
+              <div class="quick-stats-list">
+                <div class="quick-stat-row">
+                  <span class="quick-stat-label">Total Reservations</span>
+                  <span id="qStatTotal" class="quick-stat-val">0</span>
+                </div>
+                <div class="quick-stat-row">
+                  <span class="quick-stat-label">This Month</span>
+                  <span id="qStatMonth" class="quick-stat-val">0</span>
+                </div>
+                <div class="quick-stat-row">
+                  <span class="quick-stat-label">Average Rating</span>
+                  <span id="qStatRating" class="quick-stat-val">—</span>
+                </div>
+                <div class="quick-stat-row">
+                  <span class="quick-stat-label">Reviews</span>
+                  <button type="button" id="btnViewReviews" class="quick-stat-val" style="background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;color:#e1150e;">
+                    0
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Manage Menu Modal -->
+  <div id="menuModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle">
+    <div class="modal-dialog modal-dialog--wide">
+      <div class="modal-header">
+        <h3 id="menuModalTitle" class="modal-title">Manage Menu</h3>
+        <button type="button" class="modal-close" data-close-menu>&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="addMenuForm" class="form-grid-3" style="align-items:end;padding-bottom:16px;border-bottom:0.8px solid #e5e7eb;">
+          <div class="field">
+            <label for="newMenuName" class="field-label">Menu Item Name</label>
+            <input type="text" id="newMenuName" class="field-input" placeholder="e.g. Grilled Salmon" required>
+          </div>
+          <div class="field">
+            <label for="newMenuCategory" class="field-label">Category</label>
+            <select id="newMenuCategory" class="field-select">
+              <option value="Main Course">Main Course</option>
+              <option value="Appetizer">Appetizer</option>
+              <option value="Beverages">Beverages</option>
+              <option value="Desserts">Desserts</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="newMenuPrice" class="field-label">Price (IDR)</label>
+            <input type="number" id="newMenuPrice" class="field-input" min="1000" step="1000" placeholder="75000" required>
+          </div>
+          <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary btn-sm">+ Add Menu Item</button>
+          </div>
+        </form>
+
+        <div id="menuItemsList" class="menu-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" data-close-menu>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews Modal -->
+  <div id="reviewsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="reviewsModalTitle">
+    <div class="modal-dialog modal-dialog--wide">
+      <div class="modal-header">
+        <h3 id="reviewsModalTitle" class="modal-title">Customer Reviews</h3>
+        <button type="button" class="modal-close" data-close-reviews>&times;</button>
+      </div>
+      <div id="reviewsModalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" data-close-reviews>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightboxModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="modal-dialog modal-dialog--wide">
+      <div class="modal-header">
+        <h3 class="modal-title">Photo Preview</h3>
+        <button type="button" class="modal-close" data-close-lightbox>&times;</button>
+      </div>
+      <div class="modal-body" style="padding:12px;">
+        <img id="lightboxImage" src="" alt="Restaurant preview" class="lightbox-img">
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Restaurant Confirmation Modal -->
+  <div id="deleteRestaurantModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="deleteRestModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="deleteRestModalTitle" class="modal-title">Delete Restaurant</h3>
+        <button type="button" class="modal-close" data-close-delete-rest>&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteRestConfirmText" style="margin:0;color:#4a5565;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-delete-rest>Cancel</button>
+        <button type="button" id="btnConfirmDeleteRest" class="btn btn-primary btn-sm">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/owner-api.js"></script>
+  <script src="../js/owner-restaurant.js"></script>
+</body>
+</html>

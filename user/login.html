@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - LAYAP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <main class="login-container">
+
+        <img src="logo-gyro.svg" alt="GYRO Logo" class="login-logo">
+
+        <h2>Welcome back</h2>
+
+        <p class="login-description">
+            Sign in to your Reserve account.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="loginEmail">Email</label>
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="jane@example.com"
+                required
+            >
+
+            <label for="loginPassword">Password</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="********"
+                required
+            >
+
+            <div class="login-options">
+                <label class="remember-option">
+                    <input type="checkbox">
+                    Remember me
+                </label>
+
+                <a href="#" class="forgot-link">
+                    Forgot password?
+                </a>
+            </div>
+
+            <button type="submit" class="login-button">
+                Login
+            </button>
+
+        </form>
+
+        <p class="register-link">
+            Don't have an account?
+            <a href="register.html">Create account</a>
+        </p>
+
+    </main>
+
+    
+<script src="js/api.js"></script>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function (event) {
+  event.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+  const button = this.querySelector('button[type="submit"]');
+  button.disabled = true;
+  try {
+    const result = await LayapAPI.login(email, password);
+    if (!result.ok) { alert(result.message || 'Login gagal.'); return; }
+    const role = result.data && result.data.role;
+    if (role === 'finder') window.location.href = 'home.html';
+    else if (role === 'owner') window.location.href = '../pages/owner-dashboard.html';
+    else alert('Role akun tidak dikenali.');
+  } finally { button.disabled = false; }
+});
+</script>
+
+</body>
+</html>
+
+
+
+
