@@ -250,4 +250,4 @@ Pengembangan dan integrasi antarmuka frontend dengan backend dilakukan secara be
 
 ---
 
-**LAYAP — Simplifying Restaurant Reservations.**
+**GYRO — Simplifying Restaurant Reservations.**
