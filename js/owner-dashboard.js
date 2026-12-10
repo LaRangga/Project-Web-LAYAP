@@ -1,16 +1,21 @@
+
 /**
  * GYRO — Owner Dashboard Controller
- * Implements Overview KPIs, Recent/All Reservations table, and Accept/Reject flow
- * wired to PATCH api/update_reservation_status.php.
+ * Overview KPIs, Reservations Table, Accept/Reject Flow
+ * Accept = approved
+ * Reject = rejected
  */
 
 (function () {
   'use strict';
 
-  let currentView = window.location.hash === '#reservations' ? 'reservations' : 'overview';
+  let currentView = window.location.hash === '#reservations'
+    ? 'reservations'
+    : 'overview';
+
   let currentStatusFilter = 'all';
   let currentSearchQuery = '';
-  let pendingDecision = null; // { reservationId, status }
+  let pendingDecision = null;
 
   const navOverview = document.getElementById('navOverview');
   const navReservations = document.getElementById('navReservations');
@@ -31,7 +36,6 @@
   const ownerDate = document.getElementById('ownerDate');
   const restSwitcher = document.getElementById('dashboardRestaurantSwitcher');
 
-  // Modals
   const decisionModal = document.getElementById('decisionModal');
   const decisionModalTitle = document.getElementById('decisionModalTitle');
   const decisionSummary = document.getElementById('decisionSummary');
@@ -44,15 +48,18 @@
   const detailModalBody = document.getElementById('detailModalBody');
 
   function getActiveRestaurant(state) {
-    const found = state.restaurants.find(function (r) {
+    const restaurants = state.restaurants || [];
+
+    return restaurants.find(function (r) {
       return Number(r.id) === Number(state.activeRestaurantId);
-    });
-    return found || state.restaurants[0];
+    }) || restaurants[0];
   }
 
   function getOwnerReservations(state) {
     const activeRest = getActiveRestaurant(state);
+
     if (!activeRest) return state.reservations || [];
+
     return (state.reservations || []).filter(function (r) {
       return Number(r.restaurant_id) === Number(activeRest.id);
     });
@@ -63,26 +70,26 @@
       const name = (state.session && state.session.full_name) || 'Restaurant Owner';
       ownerGreeting.textContent = 'Good morning, ' + name;
     }
+
     if (ownerDate) {
       ownerDate.textContent = window.GyroAPI.formatTodayLong();
     }
+
     if (restSwitcher) {
       const restaurants = state.restaurants || [];
+
       if (!restaurants.length) {
         restSwitcher.style.display = 'none';
       } else {
         const active = getActiveRestaurant(state);
         const esc = window.GyroAPI.escapeHtml;
+
         restSwitcher.style.display = '';
-        restSwitcher.innerHTML = restaurants
-          .map(function (r) {
-            return (
-              '<option value="' + esc(r.id) + '"' +
-              (active && Number(r.id) === Number(active.id) ? ' selected' : '') +
-              '>' + esc(r.name) + '</option>'
-            );
-          })
-          .join('');
+        restSwitcher.innerHTML = restaurants.map(function (r) {
+          return '<option value="' + esc(r.id) + '"' +
+            (active && Number(r.id) === Number(active.id) ? ' selected' : '') +
+            '>' + esc(r.name) + '</option>';
+        }).join('');
       }
     }
   }
@@ -94,38 +101,41 @@
     const pendingCount = list.filter(function (r) {
       return r.status === 'pending';
     }).length;
-    const confirmedCount = list.filter(function (r) {
-      return r.status === 'confirmed';
+
+    const approvedCount = list.filter(function (r) {
+      return r.status === 'approved';
     }).length;
 
     if (pendingCountBadge) {
-      if (pendingCount > 0) {
-        pendingCountBadge.style.display = 'inline-block';
-        pendingCountBadge.textContent = String(pendingCount);
-      } else {
-        pendingCountBadge.style.display = 'none';
-      }
+      pendingCountBadge.style.display = pendingCount > 0 ? 'inline-block' : 'none';
+      pendingCountBadge.textContent = String(pendingCount);
     }
 
     const activeBookings = list.filter(function (r) {
-      return r.status === 'confirmed' || r.status === 'pending';
+      return r.status === 'approved' || r.status === 'pending';
     });
+
     const totalSeats = rest ? Number(rest.total_seats) || 0 : 0;
+
     const reservedSeats = activeBookings.reduce(function (sum, r) {
       return sum + (Number(r.seat_count) || 0);
     }, 0);
+
     const availableSeats = rest
       ? Math.max(0, (Number(rest.available_seats) || totalSeats) - reservedSeats)
       : 0;
 
     if (statTodayCount) statTodayCount.textContent = String(list.length);
+
     if (statTodayCaption) {
       statTodayCaption.textContent = list.length
-        ? pendingCount + ' pending · ' + confirmedCount + ' accepted'
+        ? pendingCount + ' pending · ' + approvedCount + ' accepted'
         : 'No reservations yet';
     }
+
     if (statSeatsReserved) statSeatsReserved.textContent = String(reservedSeats);
     if (statAvailableSeats) statAvailableSeats.textContent = String(availableSeats);
+
     if (statTotalSeatsCaption) {
       statTotalSeatsCaption.textContent = rest
         ? 'of ' + totalSeats + ' total seats (' + rest.name + ')'
@@ -135,12 +145,20 @@
 
   function renderViewChrome() {
     const isAll = currentView === 'reservations';
+
     if (navOverview) navOverview.classList.toggle('is-active', !isAll);
     if (navReservations) navReservations.classList.toggle('is-active', isAll);
+
     if (overviewStatsSection) overviewStatsSection.style.display = isAll ? 'none' : '';
-    if (toolbar) toolbar.style.display = isAll ? 'flex' : 'none';
-    if (tableTitle) tableTitle.textContent = isAll ? 'All Reservations' : 'Recent Reservations';
-    if (btnToggleAll) btnToggleAll.textContent = isAll ? 'Back to Overview' : 'View all';
+    if (toolbar) toolbar.style.display = isAll ? 'flex' : '';
+
+    if (tableTitle) {
+      tableTitle.textContent = isAll ? 'All Reservations' : 'Recent Reservations';
+    }
+
+    if (btnToggleAll) {
+      btnToggleAll.textContent = isAll ? 'Back to Overview' : 'View all';
+    }
   }
 
   function renderTable(state) {
@@ -153,13 +171,15 @@
           return r.status === currentStatusFilter;
         });
       }
+
       if (currentSearchQuery) {
         const q = currentSearchQuery.toLowerCase();
+
         list = list.filter(function (r) {
           return (
-            String(r.booking_code || '').toLowerCase().indexOf(q) !== -1 ||
-            String(r.customer_name || '').toLowerCase().indexOf(q) !== -1 ||
-            String(r.notes || '').toLowerCase().indexOf(q) !== -1
+            String(r.booking_code || '').toLowerCase().includes(q) ||
+            String(r.customer_name || '').toLowerCase().includes(q) ||
+            String(r.notes || '').toLowerCase().includes(q)
           );
         });
       }
@@ -167,47 +187,38 @@
 
     if (!list.length) {
       const rest = getActiveRestaurant(state);
+
       const hint = rest
         ? 'No reservations yet for <strong>' + esc(rest.name) + '</strong>.'
         : 'No reservations yet. <a href="owner-create-restaurant.html" style="color:#e1150e;font-weight:600;text-decoration:underline;">Add your first restaurant</a> to get started.';
-      tableBody.innerHTML =
-        '<tr><td colspan="7" class="empty-state">' + hint + '</td></tr>';
+
+      tableBody.innerHTML = '<tr><td colspan="7" class="empty-state">' + hint + '</td></tr>';
       return;
     }
 
-    tableBody.innerHTML = list
-      .map(function (r) {
-        const badge = window.GyroAPI.mapReservationStatusLabel(r.status);
-        const isPending = r.status === 'pending';
+    tableBody.innerHTML = list.map(function (r) {
+      const badge = window.GyroAPI.mapReservationStatusLabel(r.status);
+      const isPending = r.status === 'pending';
 
-        const actionHtml = isPending
-          ? '<div class="action-group">' +
-            '  <button type="button" class="btn btn-primary btn-sm" data-action="accept" data-id="' +
-            esc(r.id) +
-            '">Accept</button>' +
-            '  <button type="button" class="btn btn-secondary btn-sm" data-action="reject" data-id="' +
-            esc(r.id) +
-            '">Reject</button>' +
-            '</div>'
-          : '<div class="action-group">' +
-            '  <button type="button" class="btn btn-ghost-red btn-sm" data-action="view" data-id="' +
-            esc(r.id) +
-            '">View</button>' +
-            '</div>';
+      const actionHtml = isPending
+        ? '<div class="action-group">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-action="accept" data-id="' + esc(r.id) + '">Accept</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-action="reject" data-id="' + esc(r.id) + '">Reject</button>' +
+          '</div>'
+        : '<div class="action-group">' +
+          '<button type="button" class="btn btn-ghost-red btn-sm" data-action="view" data-id="' + esc(r.id) + '">View</button>' +
+          '</div>';
 
-        return (
-          '<tr>' +
-          '  <td><span class="booking-code">' + esc(r.booking_code) + '</span></td>' +
-          '  <td><span class="customer-name">' + esc(r.customer_name) + '</span></td>' +
-          '  <td>' + esc(window.GyroAPI.formatDateShort(r.reservation_date)) + '</td>' +
-          '  <td>' + esc(r.start_time) + '</td>' +
-          '  <td>' + esc(r.seat_count) + '</td>' +
-          '  <td><span class="tag ' + badge.cls + '">' + esc(badge.label) + '</span></td>' +
-          '  <td>' + actionHtml + '</td>' +
-          '</tr>'
-        );
-      })
-      .join('');
+      return '<tr>' +
+        '<td><span class="booking-code">' + esc(r.booking_code) + '</span></td>' +
+        '<td><span class="customer-name">' + esc(r.customer_name) + '</span></td>' +
+        '<td>' + esc(window.GyroAPI.formatDateShort(r.reservation_date)) + '</td>' +
+        '<td>' + esc(r.start_time) + '</td>' +
+        '<td>' + esc(r.seat_count) + '</td>' +
+        '<td><span class="tag ' + badge.cls + '">' + esc(badge.label) + '</span></td>' +
+        '<td>' + actionHtml + '</td>' +
+        '</tr>';
+    }).join('');
   }
 
   function renderAll() {
@@ -219,25 +230,39 @@
   }
 
   function openDecisionModal(reservationId, targetStatus) {
+    if (!['approved', 'rejected'].includes(targetStatus)) {
+      console.error('Invalid reservation status:', targetStatus);
+      return;
+    }
+
     const state = window.GyroAPI.loadState();
-    const resv = state.reservations.find(function (r) {
-      return r.id === reservationId;
+
+    const resv = (state.reservations || []).find(function (r) {
+      return String(r.id) === String(reservationId);
     });
+
     if (!resv) return;
 
-    pendingDecision = { reservationId: reservationId, status: targetStatus };
-    const isAccept = targetStatus === 'confirmed';
+    pendingDecision = {
+      reservationId: reservationId,
+      status: targetStatus
+    };
+
+    const isAccept = targetStatus === 'approved';
+    const esc = window.GyroAPI.escapeHtml;
 
     decisionModalTitle.textContent = isAccept
       ? 'Accept Reservation (' + resv.booking_code + ')'
       : 'Reject Reservation (' + resv.booking_code + ')';
 
-    const esc = window.GyroAPI.escapeHtml;
     decisionSummary.innerHTML =
       '<strong>' + esc(resv.customer_name) + '</strong> &middot; ' +
-      esc(window.GyroAPI.formatDateShort(resv.reservation_date)) + ' at ' + esc(resv.start_time) +
+      esc(window.GyroAPI.formatDateShort(resv.reservation_date)) +
+      ' at ' + esc(resv.start_time) +
       ' &middot; ' + esc(resv.seat_count) + ' seats' +
-      (resv.notes ? '<div style="margin-top:6px;color:#6a7282;">Customer note: "' + esc(resv.notes) + '"</div>' : '');
+      (resv.notes
+        ? '<div style="margin-top:6px;color:#6a7282;">Customer note: "' + esc(resv.notes) + '"</div>'
+        : '');
 
     ownerNotesLabel.textContent = isAccept
       ? 'Owner Response Notes (Optional)'
@@ -250,15 +275,18 @@
       : 'e.g. Sorry, we are fully booked for that time slot.';
 
     btnConfirmDecision.textContent = isAccept ? 'Confirm Accept' : 'Confirm Reject';
+
     decisionModal.classList.add('is-open');
     ownerNotesInput.focus();
   }
 
   function openDetailModal(reservationId) {
     const state = window.GyroAPI.loadState();
-    const r = state.reservations.find(function (item) {
-      return item.id === reservationId;
+
+    const r = (state.reservations || []).find(function (item) {
+      return String(item.id) === String(reservationId);
     });
+
     if (!r) return;
 
     const esc = window.GyroAPI.escapeHtml;
@@ -266,26 +294,26 @@
 
     detailModalBody.innerHTML =
       '<div class="detail-kv-grid">' +
-      '  <div><div class="detail-kv-label">Booking Code</div><div class="detail-kv-value"><span class="booking-code">' + esc(r.booking_code) + '</span></div></div>' +
-      '  <div><div class="detail-kv-label">Status</div><div class="detail-kv-value"><span class="tag ' + badge.cls + '">' + esc(badge.label) + '</span></div></div>' +
-      '  <div><div class="detail-kv-label">Customer</div><div class="detail-kv-value">' + esc(r.customer_name) + '</div></div>' +
-      '  <div><div class="detail-kv-label">Email</div><div class="detail-kv-value">' + esc(r.customer_email || '-') + '</div></div>' +
-      '  <div><div class="detail-kv-label">Date &amp; Time</div><div class="detail-kv-value">' + esc(window.GyroAPI.formatDateShort(r.reservation_date)) + ' · ' + esc(r.start_time) + '</div></div>' +
-      '  <div><div class="detail-kv-label">Seats &amp; Duration</div><div class="detail-kv-value">' + esc(r.seat_count) + ' seats · ' + esc(r.duration_minutes || 90) + ' min</div></div>' +
+      '<div><div class="detail-kv-label">Booking Code</div><div class="detail-kv-value"><span class="booking-code">' + esc(r.booking_code) + '</span></div></div>' +
+      '<div><div class="detail-kv-label">Status</div><div class="detail-kv-value"><span class="tag ' + badge.cls + '">' + esc(badge.label) + '</span></div></div>' +
+      '<div><div class="detail-kv-label">Customer</div><div class="detail-kv-value">' + esc(r.customer_name) + '</div></div>' +
+      '<div><div class="detail-kv-label">Email</div><div class="detail-kv-value">' + esc(r.customer_email || '-') + '</div></div>' +
+      '<div><div class="detail-kv-label">Date &amp; Time</div><div class="detail-kv-value">' +
+      esc(window.GyroAPI.formatDateShort(r.reservation_date)) + ' · ' + esc(r.start_time) + '</div></div>' +
+      '<div><div class="detail-kv-label">Seats &amp; Duration</div><div class="detail-kv-value">' +
+      esc(r.seat_count) + ' seats · ' + esc(r.duration_minutes || 90) + ' min</div></div>' +
       '</div>' +
       '<div style="border-top:0.8px solid #e5e7eb;padding-top:14px;">' +
-      '  <div class="detail-kv-label">Customer Notes</div>' +
-      '  <div class="detail-kv-value" style="font-weight:400;color:#4a5565;">' + esc(r.notes || 'No special notes.') + '</div>' +
+      '<div class="detail-kv-label">Customer Notes</div>' +
+      '<div class="detail-kv-value" style="font-weight:400;color:#4a5565;">' + esc(r.notes || 'No special notes.') + '</div>' +
       '</div>' +
-      '<div>' +
-      '  <div class="detail-kv-label">Owner Response Notes</div>' +
-      '  <div class="detail-kv-value" style="font-weight:400;color:#4a5565;">' + esc(r.owner_response_notes || 'No response notes recorded.') + '</div>' +
-      '</div>';
+      '<div><div class="detail-kv-label">Owner Response Notes</div>' +
+      '<div class="detail-kv-value" style="font-weight:400;color:#4a5565;">' +
+      esc(r.owner_response_notes || 'No response notes recorded.') + '</div></div>';
 
     detailModal.classList.add('is-open');
   }
 
-  // Event listeners
   if (restSwitcher) {
     restSwitcher.addEventListener('change', function () {
       const state = window.GyroAPI.loadState();
@@ -323,6 +351,7 @@
       document.querySelectorAll('[data-status-filter]').forEach(function (t) {
         t.classList.remove('is-active');
       });
+
       tab.classList.add('is-active');
       currentStatusFilter = tab.getAttribute('data-status-filter') || 'all';
       renderAll();
@@ -340,11 +369,12 @@
     tableBody.addEventListener('click', function (e) {
       const btn = e.target.closest('button[data-action]');
       if (!btn) return;
+
       const action = btn.getAttribute('data-action');
       const id = btn.getAttribute('data-id');
 
       if (action === 'accept') {
-        openDecisionModal(id, 'confirmed');
+        openDecisionModal(id, 'approved');
       } else if (action === 'reject') {
         openDecisionModal(id, 'rejected');
       } else if (action === 'view') {
@@ -356,30 +386,68 @@
   if (decisionForm) {
     decisionForm.addEventListener('submit', async function (e) {
       e.preventDefault();
+
       if (!pendingDecision) return;
 
+      const status = pendingDecision.status;
+
+      if (!['approved', 'rejected'].includes(status)) {
+        window.GyroAPI.showToast('Invalid reservation status.', 'warning');
+        return;
+      }
+
       const notes = (ownerNotesInput.value || '').trim();
-      if (pendingDecision.status === 'rejected' && !notes) {
-        window.GyroAPI.showToast('Please provide a rejection reason before continuing.', 'warning');
+
+      if (status === 'rejected' && !notes) {
+        window.GyroAPI.showToast(
+          'Please provide a rejection reason before continuing.',
+          'warning'
+        );
         ownerNotesInput.focus();
         return;
       }
 
       btnConfirmDecision.disabled = true;
+
       try {
+        console.log('Sending reservation status:', status);
+
         const res = await window.GyroAPI.updateReservationStatus(
           pendingDecision.reservationId,
-          pendingDecision.status,
+          status,
           notes
         );
 
-        decisionModal.classList.remove('is-open');
-        pendingDecision = null;
-        renderAll();
+        if (res && res.ok) {
+          decisionModal.classList.remove('is-open');
+          pendingDecision = null;
+
+          const refreshed = await window.GyroAPI.fetchReservations();
+
+          if (refreshed && refreshed.source === 'live') {
+            const state = window.GyroAPI.loadState();
+            state.reservations = refreshed.items;
+            window.GyroAPI.saveState(state);
+          }
+
+          renderAll();
+
+          window.GyroAPI.showToast(
+            res.message || 'Reservation status updated.',
+            'success'
+          );
+        } else {
+          window.GyroAPI.showToast(
+            (res && res.message) || 'Failed to update reservation status.',
+            'warning'
+          );
+        }
+      } catch (error) {
+        console.error('Reservation update error:', error);
 
         window.GyroAPI.showToast(
-          res.message || 'Reservation status updated.',
-          res.ok ? 'success' : 'warning'
+          'An error occurred while updating the reservation.',
+          'warning'
         );
       } finally {
         btnConfirmDecision.disabled = false;
@@ -389,15 +457,22 @@
 
   if (decisionModal) {
     decisionModal.addEventListener('click', function (e) {
-      if (e.target === decisionModal || e.target.hasAttribute('data-close-decision')) {
+      if (
+        e.target === decisionModal ||
+        e.target.hasAttribute('data-close-decision')
+      ) {
         decisionModal.classList.remove('is-open');
+        pendingDecision = null;
       }
     });
   }
 
   if (detailModal) {
     detailModal.addEventListener('click', function (e) {
-      if (e.target === detailModal || e.target.hasAttribute('data-close-detail')) {
+      if (
+        e.target === detailModal ||
+        e.target.hasAttribute('data-close-detail')
+      ) {
         detailModal.classList.remove('is-open');
       }
     });
@@ -405,23 +480,39 @@
 
   window.GyroAPI.initSidebarShell({
     onSessionChecked: async function (liveInfo) {
-      if (!liveInfo.ok || !liveInfo.data || liveInfo.data.role !== 'owner') {
+      if (
+        !liveInfo.ok ||
+        !liveInfo.data ||
+        liveInfo.data.role !== 'owner'
+      ) {
         window.location.href = 'owner-login.html';
         return;
       }
+
       const results = await Promise.all([
         window.GyroAPI.fetchRestaurants(),
         window.GyroAPI.fetchReservations()
       ]);
+
       const state = window.GyroAPI.loadState();
+
       if (results[0].source === 'live') {
         state.restaurants = results[0].items;
-        if (!state.activeRestaurantId && state.restaurants.length) state.activeRestaurantId = state.restaurants[0].id;
+
+        if (!state.activeRestaurantId && state.restaurants.length) {
+          state.activeRestaurantId = state.restaurants[0].id;
+        }
       }
-      if (results[1].source === 'live') state.reservations = results[1].items;
+
+      if (results[1].source === 'live') {
+        state.reservations = results[1].items;
+      }
+
       window.GyroAPI.saveState(state);
       renderAll();
     }
   });
+
   renderAll();
+
 })();
