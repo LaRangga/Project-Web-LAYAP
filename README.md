@@ -1,4 +1,4 @@
-# LAYAP — Restaurant Reservation Platform
+# FINAL PROJECT LAYANAN DAN APLIKASI — Get Your Restaurant Online
 
 Aplikasi berbasis web yang dirancang untuk memudahkan pelanggan melakukan reservasi meja dan kursi restoran secara praktis, sekaligus membantu pemilik restoran mengelola reservasi secara terstruktur.
 
