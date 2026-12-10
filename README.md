@@ -1,12 +1,12 @@
-# FINAL PROJECT LAYANAN DAN APLIKASI — Get Your Restaurant Online
+# FINAL PROJECT LAYANAN DAN APLIKASI — GYRO (Get Your Restaurant Online)
 
 Aplikasi berbasis web yang dirancang untuk memudahkan pelanggan melakukan reservasi meja dan kursi restoran secara praktis, sekaligus membantu pemilik restoran mengelola reservasi secara terstruktur.
 
 ## Deskripsi Proyek
 
-LAYAP merupakan aplikasi web reservasi restoran yang memungkinkan pelanggan mencari restoran, melihat informasi dan menu, serta melakukan pemesanan tempat secara online.
+GYRO merupakan aplikasi web reservasi restoran yang memungkinkan pelanggan mencari restoran, melihat informasi dan menu, serta melakukan pemesanan tempat secara online.
 
-Melalui LAYAP, pelanggan dapat mengetahui informasi restoran dan mengajukan reservasi sebelum datang ke lokasi. Di sisi lain, pemilik restoran dapat mengelola informasi restoran, menerima permintaan reservasi, serta menentukan status pemesanan pelanggan.
+Melalui GYRO, pelanggan dapat mengetahui informasi restoran dan mengajukan reservasi sebelum datang ke lokasi. Di sisi lain, pemilik restoran dapat mengelola informasi restoran, menerima permintaan reservasi, serta menentukan status pemesanan pelanggan.
 
 Sistem ini dikembangkan untuk mengurangi antrean, meningkatkan efisiensi pengelolaan reservasi, dan memberikan pengalaman pemesanan yang lebih mudah bagi pelanggan maupun pemilik restoran.
 
@@ -101,7 +101,7 @@ Sistem ini dikembangkan untuk mengurangi antrean, meningkatkan efisiensi pengelo
 
 ## Backend Architecture
 
-Backend LAYAP dikembangkan menggunakan PHP dengan Supabase sebagai layanan database.
+Backend GYRO dikembangkan menggunakan PHP dengan Supabase sebagai layanan database.
 
 Komunikasi antara frontend dan backend dilakukan melalui API yang menangani permintaan dan pengelolaan data aplikasi.
 
@@ -234,7 +234,7 @@ https://github.com/LaRangga/Project-Web-LAYAP
 
 ## Project Status
 
-LAYAP dikembangkan sebagai platform reservasi restoran berbasis web.
+Gyro dikembangkan sebagai platform reservasi restoran berbasis web.
 
 Pengembangan mencakup:
 - Sistem autentikasi pengguna.
