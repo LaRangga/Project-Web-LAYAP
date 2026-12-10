@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - LAYAP</title><link rel="stylesheet" href="css/user.css"><link rel="stylesheet" href="css/my-profile.css">
+</head>
+<body>
+<header class="navbar">
+  <a href="home.html" class="logo"><img src="logo-gyro.svg" alt="GYRO Logo"></a>
+  <nav class="nav-menu"><a href="home.html">Search</a><a href="my-reservations.html">My Reservations</a><a href="my-profile.html" class="active">Profile</a><a href="login.html" class="logout-button" id="logoutButton">↪</a></nav>
+</header>
+<main class="profile-page">
+  <div class="profile-heading"><p class="eyebrow">ACCOUNT SETTINGS</p><h1>My Profile</h1><p>Manage your personal information and account details.</p></div>
+  <section class="profile-card">
+    <div class="profile-top"><div class="avatar" id="avatarInitials">U</div><div><h2 id="profileDisplayName">Your profile</h2><p id="profileDisplayEmail">Loading account...</p></div><span class="account-badge" id="roleBadge">FINDER</span></div>
+    <div class="profile-divider"></div>
+    <form id="profileForm" novalidate>
+      <div class="form-heading"><h2>Personal information</h2><p>Update the information associated with your account.</p></div>
+      <div class="form-grid">
+        <label>Full name<input type="text" id="fullName" name="full_name" maxlength="150" required placeholder="Your full name"></label>
+        <label>Email address<input type="email" id="email" name="email" readonly></label>
+        <label class="phone-field">Phone number<input type="tel" id="phone" name="phone" maxlength="30" placeholder="e.g. 081234567890"></label>
+        <label>Account type<input type="text" id="role" readonly></label>
+      </div>
+      <p class="form-message" id="profileMessage" role="status" aria-live="polite"></p>
+      <div class="form-actions"><button type="button" class="secondary-button" id="resetButton">Discard changes</button><button type="submit" class="save-button" id="saveButton">Save changes</button></div>
+    </form>
+  </section>
+  <p class="profile-note">Your email address and account type cannot be changed from this page.</p>
+</main>
+<script src="js/api.js"></script><script src="js/my-profile.js"></script>
+</body></html>

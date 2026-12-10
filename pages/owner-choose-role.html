@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Role — GYRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/owner-admin.css">
+</head>
+<body>
+  <main class="auth-page auth-page--bg">
+    <section class="choose-role-wrap" aria-labelledby="chooseRoleHeading">
+      <img
+        src="../assets/owner/gyro-logo.svg"
+        alt="GYRO — Get You Restaurant Online"
+        width="99"
+        height="40"
+        class="choose-role-logo"
+      >
+
+      <h1 id="chooseRoleHeading" class="choose-role-title">How will you use Reserve?</h1>
+      <p class="choose-role-subtitle">Choose your role to get started.</p>
+
+      <div class="role-cards-grid" role="radiogroup" aria-label="Select your account role">
+        <button type="button" class="role-card" data-role="finder" aria-pressed="false">
+          <div class="role-card-img-wrap">
+            <img
+              src="../assets/owner/role-finder.png"
+              alt="Dining restaurant interior"
+              class="role-card-img"
+            >
+          </div>
+          <h2 class="role-card-title">Find a Restaurant</h2>
+          <p class="role-card-desc">Discover restaurants and make reservations.</p>
+        </button>
+
+        <button type="button" class="role-card is-selected" data-role="owner" aria-pressed="true">
+          <div class="role-card-img-wrap">
+            <img
+              src="../assets/owner/role-owner.png"
+              alt="Restaurant owner and staff team"
+              class="role-card-img role-card-img--bottom"
+            >
+          </div>
+          <h2 class="role-card-title">Manage a Restaurant</h2>
+          <p class="role-card-desc">Create your restaurant and manage reservations.</p>
+        </button>
+      </div>
+
+      <div class="choose-role-actions">
+        <button type="button" id="btnContinueRole" class="btn btn-primary btn-continue-role">
+          Continue
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/owner-api.js"></script>
+  <script src="../js/owner-choose-role.js"></script>
+</body>
+</html>

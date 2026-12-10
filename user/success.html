@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Success - LAYAP</title>
+    <link rel="stylesheet" href="css/success.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="home.html" class="logo">
+            <img src="logo-gyro.svg" alt="GYRO Logo">
+        </a>
+
+        <div class="nav-menu">
+            <a href="home.html">Search</a>
+            <a href="#">My Reservations</a>
+            <a href="#">Profile</a>
+            <a href="login.html" class="logout-button">Logout</a>
+        </div>
+    </nav>
+
+    <main class="success-container">
+        <div class="success-card">
+
+            <div class="success-icon">✓</div>
+
+            <h1>Reservation Confirmed!</h1>
+            <p class="success-message">
+                Your reservation has been successfully confirmed.
+            </p>
+
+            <div class="booking-id">
+                Booking ID: <strong id="bookingId">RSV-48291</strong>
+            </div>
+
+            <div class="success-summary">
+                <h2>Booking Information</h2>
+
+                <p>
+    <strong>Restaurant:</strong>
+    <span id="successRestaurant">-</span>
+</p>
+                <p><strong>Date:</strong> <span id="successDate">-</span></p>
+                <p><strong>Time:</strong> <span id="successTime">-</span></p>
+                <p><strong>Seats:</strong> <span id="successSeats">-</span></p>
+                <p><strong>Duration:</strong> <span id="successDuration">-</span></p>
+            </div>
+
+            <a href="review.html" class="reservation-button">
+                Leave a Review
+            </a>
+
+            <a href="home.html" class="home-link">
+                Back to Home
+            </a>
+
+        </div>
+    </main>
+
+    <script src="js/success.js"></script>
+</body>
+</html>

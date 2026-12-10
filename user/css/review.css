@@ -1,0 +1,126 @@
+
+.review-container {
+    max-width: 650px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+.review-container h1 {
+    text-align: center;
+    font-size: 26px;
+    color: #202638;
+    margin-bottom: 8px;
+}
+
+.review-subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.review-card {
+    background: white;
+    border: 1px solid #e5e5e5;
+    padding: 28px;
+    max-width: 520px;
+    margin: auto;
+}
+
+.restaurant-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.restaurant-icon {
+    font-size: 28px;
+}
+
+.restaurant-info h3 {
+    font-size: 15px;
+    color: #202638;
+    margin-bottom: 5px;
+}
+
+.restaurant-info p {
+    font-size: 12px;
+    color: #777;
+}
+
+.review-card hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin-bottom: 22px;
+}
+
+#reviewForm label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.rating-stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-bottom: 25px;
+}
+
+.rating-stars input {
+    display: none;
+}
+
+.rating-stars label {
+    font-size: 25px !important;
+    color: #c9cdd4 !important;
+    cursor: pointer;
+    margin: 0 !important;
+}
+
+.rating-stars label:hover,
+.rating-stars label:hover ~ label,
+.rating-stars input:checked ~ label {
+    color: #f5b301 !important;
+}
+
+#reviewText {
+    width: 100%;
+    min-height: 110px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    resize: vertical;
+    margin-bottom: 20px;
+}
+
+.submit-review-button {
+    width: 100%;
+    padding: 14px;
+    background: #ed1010;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.submit-review-button:hover {
+    background: #cc0000;
+}
+
+@media (max-width: 600px) {
+    .review-container {
+        margin: 25px auto;
+        padding: 15px;
+    }
+
+    .review-card {
+        padding: 20px;
+    }
+}

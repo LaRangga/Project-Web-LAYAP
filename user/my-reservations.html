@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reservations - GYRO</title>
+  <link rel="stylesheet" href="css/user.css">
+  <link rel="stylesheet" href="css/my-reservations.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="home.html" class="logo"><img src="logo-gyro.svg" alt="GYRO Logo"></a>
+    <nav class="nav-menu">
+      <a href="home.html">Search</a>
+      <a href="my-reservations.html" class="active">My Reservations</a>
+      <a href="my-profile.html" id="profileLink">Profile</a>
+      <a href="login.html" class="logout-button">↪</a>
+    </nav>
+  </header>
+
+  <main class="reservations-page">
+    <section class="reservations-heading">
+      <p class="eyebrow">YOUR BOOKINGS</p>
+      <h1>My Reservations</h1>
+      <p>Keep track of your dining plans and reservation details.</p>
+    </section>
+
+    <section class="reservations-content">
+      <div class="reservation-toolbar">
+        <div class="reservation-tabs" role="tablist" aria-label="Filter reservations">
+          <button class="reservation-tab active" data-filter="all" type="button">All</button>
+          <button class="reservation-tab" data-filter="upcoming" type="button">Upcoming</button>
+          <button class="reservation-tab" data-filter="past" type="button">Past</button>
+          <button class="reservation-tab" data-filter="cancelled" type="button">Cancelled</button>
+        </div>
+        <button id="refreshReservations" class="refresh-button" type="button">↻ Refresh</button>
+      </div>
+
+      <p id="reservationMessage" class="reservation-message" aria-live="polite">Loading your reservations...</p>
+      <div id="reservationList" class="reservation-list"></div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/my-reservations.js"></script>
+</body>
+</html>

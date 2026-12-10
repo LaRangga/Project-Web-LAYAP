@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Role - LAYAP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <main class="role-container">
+
+        <img src="logo-gyro.svg" alt="GYRO Logo" class="role-logo">
+
+        <h1>How will you use Reserve?</h1>
+        <p class="role-subtitle">Choose your role to get started.</p>
+
+        <form id="roleForm">
+
+            <div class="role-options">
+
+                <label class="role-option">
+                    <input type="radio" name="role" value="user" required>
+
+                    <img src="images/find-restaurant.png"
+                         alt="Find a Restaurant">
+
+                    <h2>Find a Restaurant</h2>
+
+                    <p>
+                        Discover restaurants and make reservations.
+                    </p>
+                </label>
+
+                <label class="role-option">
+                    <input type="radio" name="role" value="owner" required>
+
+                    <img src="images/manage-restaurant.png"
+                         alt="Manage a Restaurant">
+
+                    <h2>Manage a Restaurant</h2>
+
+                    <p>
+                        Create your restaurant and manage reservations.
+                    </p>
+                </label>
+
+            </div>
+
+            <button type="submit" class="role-continue">
+                Continue
+            </button>
+
+        </form>
+
+    </main>
+
+    
+<script src="js/api.js"></script>
+<script>
+document.getElementById('roleForm').addEventListener('submit', async function (event) {
+  event.preventDefault();
+  const selected = document.querySelector('input[name="role"]:checked');
+  if (!selected) { alert('Please choose your role first!'); return; }
+  let pending;
+  try { pending = JSON.parse(sessionStorage.getItem('layapPendingRegistration') || 'null'); } catch (_) {}
+  if (!pending) { alert('Data registrasi tidak ditemukan. Silakan daftar ulang.'); window.location.href = 'register.html'; return; }
+  const role = selected.value === 'owner' ? 'owner' : 'finder';
+  const registered = await LayapAPI.register({ full_name: pending.full_name, email: pending.email, password: pending.password, phone: '', role });
+  if (!registered.ok) { alert(registered.message || 'Registrasi gagal.'); return; }
+  const loggedIn = await LayapAPI.login(pending.email, pending.password);
+  if (!loggedIn.ok) { alert('Akun berhasil dibuat, tetapi login otomatis gagal. Silakan login.'); window.location.href = 'login.html'; return; }
+  sessionStorage.removeItem('layapPendingRegistration');
+  window.location.href = role === 'finder' ? 'home.html' : '../pages/owner-create-restaurant.html';
+});
+</script>
+
+
+</body>
+</html>
